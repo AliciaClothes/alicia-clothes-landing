@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hàng Xuất Dư Xịn - Thời Trang Đẳng Cấp</title>
+    <meta name="description" content="Chuyên cung cấp quần áo hàng Trung Quốc xuất khẩu (xuất dư xịn) với thiết kế đẳng cấp, chất liệu cao cấp và giá cả siêu mềm. Khám phá ngay!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffafc;
+            --text-primary: #2d2429;
+            --text-secondary: #6b5c63;
+            --accent-glow: rgba(232, 17, 150, 0.15);
+            --gradient-text: linear-gradient(135deg, #e81196 0%, #ff4b91 100%);
+            --btn-bg: linear-gradient(135deg, #e81196 0%, #c21477 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        /* Subtle background glow */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(255, 250, 252, 0) 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Ambient glowing orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(232, 17, 150, 0.1);
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            bottom: -20%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: rgba(255, 182, 193, 0.2);
+            animation: float 15s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(232, 17, 150, 0.05);
+            border: 1px solid rgba(232, 17, 150, 0.15);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            backdrop-filter: blur(10px);
+            color: #e81196;
+            animation: fadeInDown 1s ease-out;
+            box-shadow: 0 4px 20px rgba(232, 17, 150, 0.08);
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            color: var(--text-primary);
+        }
+
+        .headline span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .subheading {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 750px;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1.125rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--btn-bg);
+            color: white;
+            box-shadow: 0 4px 15px rgba(232, 17, 150, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.2);
+            transform: rotate(45deg) translate(-50%, -50%);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(232, 17, 150, 0.4);
+        }
+
+        .btn-primary:hover::after {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-primary);
+            border: 1px solid rgba(232, 17, 150, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            transform: translateY(-4px);
+            border-color: #e81196;
+            box-shadow: 0 10px 25px rgba(232, 17, 150, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(232, 17, 150, 0.1);
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e81196;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+                padding-top: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Problems Section Styles */
+        .problems {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(to bottom, var(--bg-color) 0%, #ffffff 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            line-height: 1.6;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: #ffffff;
+            border: 1px solid rgba(232, 17, 150, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(232, 17, 150, 0.03) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(232, 17, 150, 0.3);
+            box-shadow: 0 20px 40px rgba(232, 17, 150, 0.08);
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
+        }
+
+        .problem-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: rgba(232, 17, 150, 0.08);
+            color: #e81196;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .problem-card:hover .problem-icon {
+            background: #e81196;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .problem-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .problem-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .problem-text {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Header Styles */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            z-index: 100;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            max-height: 80px; /* Thích hợp cho logo chữ */
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(232, 17, 150, 0.1));
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                justify-content: center;
+                padding: 1rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="Alicia logo.jpg" alt="Alicia Clothes Logo">
+        </a>
+    </header>
+
+    <section class="hero" id="home">
+        <!-- Abstract background elements -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        
+        <div class="hero-content">
+            <div class="badge">🔥 Hàng Xuất Dư Chính Hãng • Mẫu Giới Hạn</div>
+            
+            <h1 class="headline">
+                Săn Đồ Hiệu Xuất Khẩu <br>
+                <span>Chạm Đỉnh Phong Cách, Giá Cực Mềm!</span>
+            </h1>
+            
+            <p class="subheading">
+                Sở hữu kho hàng xuất dư độc bản từ các nhà máy gia công hàng đầu thế giới. Cam kết chuẩn form, mướt vải, chất lượng tương đương hàng hiệu Auth! Mặc sang như hàng hiệu với chi phí tiết kiệm 50%. Số lượng có hạn, chốt đơn ngay hôm nay!
+            </p>
+            
+            <div class="cta-group">
+                <a href="#shop" class="btn btn-primary">
+                    Khám Phá Cửa Hàng Ngay
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="#new-arrivals" class="btn btn-secondary">Xem Hàng Mới Về</a>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Khách Hàng Tin Dùng</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Hàng Xuất Dư Xịn</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Hỗ Trợ Đổi Trả</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Problems Section -->
+    <section class="problems" id="problems">
+        <div class="section-header">
+            <h2 class="section-title">Chúng tôi hiểu <span>Nỗi Lòng</span> của bạn</h2>
+            <p class="section-desc">Mua sắm thời trang hàng hiệu luôn đi kèm với những trăn trở không của riêng ai. Bạn có đang gặp phải những vấn đề này?</p>
+        </div>
+        
+        <div class="problems-grid">
+            <!-- Card 1 -->
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <h3 class="problem-title">Giá "Chát" Tại Store & Hãng</h3>
+                <p class="problem-text">Khao khát khoác lên mình những bộ cánh hàng hiệu, nhưng mức giá niêm yết tại cửa hàng hay website chính thức luôn khiến bạn phải đắn đo suy nghĩ, thậm chí từ bỏ đam mê vì vượt quá ngân sách.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h3 class="problem-title">Sale Thì Hết Size, Mẫu Lỗi Thời</h3>
+                <p class="problem-text">Kiên nhẫn chờ đợi các dịp giảm giá lớn, nhưng hỡi ôi, những món đồ đẹp nhất thì luôn "Sold Out" hoặc không còn size. Thứ còn lại trên kệ thường chỉ là những mẫu mã đã lỗi mốt từ năm ngoái.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+                <h3 class="problem-title">Ma Trận Hàng Fake Đội Lốt</h3>
+                <p class="problem-text">Thị trường ngập tràn các sản phẩm tự xưng là "Hàng VNXK" nhưng thực chất là hàng lên, hàng nhái kém chất lượng. Việc tìm được một nguồn hàng xuất dư xịn, chuẩn auth thực sự gian nan.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <h3 class="problem-title">Thiết Kế Khép Kín, Ít Brand Mới</h3>
+                <p class="problem-text">Mẫu mã trong nước quá an toàn và rập khuôn. Trong khi đó, vô số thương hiệu quốc tế đình đám, form dáng cực chất lại chưa có mặt chính thức tại Việt Nam khiến bạn ngậm ngùi bỏ lỡ.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
